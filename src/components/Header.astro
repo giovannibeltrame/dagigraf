@@ -1,8 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../assets/logo.png";
-import IconeWhatsApp from "./IconeWhatsApp.astro";
-import { empresa, paginas, rotas, whatsappUrl, type Pagina } from "../site";
+import { empresa, paginas, rotas, type Pagina } from "../site";
 
 interface Props {
   atual?: Pagina;
@@ -58,15 +57,6 @@ const links = paginas
             {p.texto}
           </a>
         ))}
-        <a
-          class="botao botao-primario cabecalho-cta"
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener"
-        >
-          <IconeWhatsApp />
-          Pedir orçamento
-        </a>
       </nav>
     </details>
   </div>
@@ -84,10 +74,7 @@ const links = paginas
     });
 
     document.addEventListener("click", (e) => {
-      const alvo = e.target as Element;
-      if (!menu.contains(alvo) || alvo.closest('a[target="_blank"]')) {
-        menu.open = false;
-      }
+      if (!menu.contains(e.target as Node)) menu.open = false;
     });
 
     document.addEventListener("focusin", (e) => {
@@ -132,7 +119,7 @@ const links = paginas
   }
 
   .cabecalho-nav a,
-  .cabecalho-painel a:not(.botao) {
+  .cabecalho-painel a {
     color: var(--texto);
     text-decoration: none;
   }
@@ -210,24 +197,22 @@ const links = paginas
       background: #ffffff;
       border-bottom: 1px solid var(--borda);
       box-shadow: 0 12px 24px rgba(8, 7, 10, 0.08);
-      padding: 8px 24px 20px;
+      padding: 4px 24px;
       display: flex;
       flex-direction: column;
     }
 
-    .cabecalho-painel a:not(.botao) {
+    .cabecalho-painel a {
       font-size: 16px;
       padding: 14px 0;
-      border-bottom: 1px solid var(--borda);
+    }
+
+    .cabecalho-painel a + a {
+      border-top: 1px solid var(--borda);
     }
 
     .cabecalho-painel a[aria-current="page"] {
       color: var(--primaria);
-    }
-
-    .botao.cabecalho-cta {
-      margin-top: 16px;
-      justify-content: center;
     }
   }
 </style>

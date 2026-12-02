@@ -82,16 +82,18 @@ test("WhatsApp links open with the ready message", () => {
 });
 
 test("every WhatsApp link opens in a new tab", () => {
+  let total = 0;
   for (const caminho of Object.keys(paginas)) {
     const links = [
       ...ler(caminho).matchAll(/<a [^>]*href="https:\/\/wa\.me\/[^>]*>/g),
     ];
-    assert.ok(links.length > 0, caminho);
+    total += links.length;
     for (const [tag] of links) {
       assert.match(tag, /target="_blank"/, `${caminho}: ${tag}`);
       assert.match(tag, /rel="noopener"/, `${caminho}: ${tag}`);
     }
   }
+  assert.ok(total > 0);
 });
 
 test("contact form posts the fields contato.php reads", () => {
