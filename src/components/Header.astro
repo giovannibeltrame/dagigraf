@@ -72,6 +72,27 @@ const links = paginas
   </div>
 </header>
 
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>(".cabecalho-menu");
+
+  if (menu) {
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !menu.open) return;
+      const focoDentro = menu.contains(document.activeElement);
+      menu.open = false;
+      if (focoDentro) menu.querySelector("summary")?.focus();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
+
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) menu.open = false;
+    });
+  }
+</script>
+
 <style>
   .cabecalho {
     background: #ffffff;
