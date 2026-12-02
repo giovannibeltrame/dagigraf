@@ -61,7 +61,7 @@ verifica "body carries the message" "1" "$(printf '%s' "$correio" | grep -c '^Qu
 longo=$(printf 'ação %.0s' $(seq 1 400))
 verifica "long accented message is sent" \
   "$enviado" \
-  "$(posta --data-urlencode "nome=$(printf 'João Ação %.0s' $(seq 1 12))" --data-urlencode 'telefone=1' \
+  "$(posta --data-urlencode "nome=$(printf 'João Ação %.0s' $(seq 1 12))" --data-urlencode 'telefone=(41) 90000-0000' \
     --data-urlencode 'email=maria@example.com' --data-urlencode "$(printf 'mensagem=%s\r\nlinha 2' "$longo")")"
 
 correio=$(docker exec "$nome" cat /tmp/mail.txt 2>/dev/null || true)
@@ -74,41 +74,56 @@ verifica "accented message survives encoding" "1" \
 
 verifica "invalid e-mail is refused" \
   "$invalido" \
-  "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=1' \
+  "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=(41) 90000-0000' \
     --data-urlencode 'email=nao-e-email' --data-urlencode 'mensagem=Oi')"
 
 verifica "missing message is refused" \
   "$invalido" \
-  "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=1' \
+  "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=(41) 90000-0000' \
     --data-urlencode 'email=maria@example.com')"
 
 verifica "whitespace-only message is refused" \
   "$invalido" \
-  "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=1' \
+  "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=(41) 90000-0000' \
     --data-urlencode 'email=maria@example.com' --data-urlencode 'mensagem=   ')"
+
+verifica "letters in the phone are refused" \
+  "$invalido" \
+  "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=quarenta e um' \
+    --data-urlencode 'email=maria@example.com' --data-urlencode 'mensagem=Oi')"
+
+verifica "a phone without DDD is refused" \
+  "$invalido" \
+  "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=99634-2644' \
+    --data-urlencode 'email=maria@example.com' --data-urlencode 'mensagem=Oi')"
+
+verifica "an unknown tipo is refused" \
+  "$invalido" \
+  "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=(41) 90000-0000' \
+    --data-urlencode 'email=maria@example.com' --data-urlencode 'tipo=<b>x</b>' --data-urlencode 'mensagem=Oi')"
 
 verifica "header injection in e-mail is refused" \
   "$invalido" \
-  "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=1' \
+  "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=(41) 90000-0000' \
     --data-urlencode "$(printf 'email=a@example.com\nBcc: x@example.com')" --data-urlencode 'mensagem=Oi')"
 
 antes=$(envios)
 verifica "honeypot pretends success" \
   "$enviado" \
-  "$(posta --data-urlencode 'nome=Bot' --data-urlencode 'telefone=1' \
+  "$(posta --data-urlencode 'nome=Bot' --data-urlencode 'telefone=(41) 90000-0000' \
     --data-urlencode 'email=bot@example.com' --data-urlencode 'mensagem=spam' --data-urlencode 'armadilha=http://spam')"
 verifica "honeypot sends nothing" "$antes" "$(envios)"
 
 antes=$(envios)
 verifica "a submit faster than 3 s pretends success" \
   "$enviado" \
-  "$(posta --data-urlencode 'nome=Bot' --data-urlencode 'telefone=1' \
+  "$(posta --data-urlencode 'nome=Bot' --data-urlencode 'telefone=(41) 90000-0000' \
     --data-urlencode 'email=bot@example.com' --data-urlencode 'mensagem=spam' --data-urlencode 'tempo=800')"
 verifica "a fast submit sends nothing" "$antes" "$(envios)"
 
 verifica "a submit after 3 s is sent" \
   "$enviado" \
-  "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=1' \
+  "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=(41) 90000-0000' \
     --data-urlencode 'email=maria@example.com' --data-urlencode 'mensagem=Oi' --data-urlencode 'tempo=45000')"
 verifica "the slow submit reached mail()" "$((antes + 1))" "$(envios)"
 

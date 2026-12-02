@@ -130,7 +130,7 @@ import { empresa, rotas, whatsappUrl } from "../site";
             name="nome"
             type="text"
             autocomplete="name"
-            maxlength="120"
+            maxlength="80"
             pattern=".*\S.*"
             required
           />
@@ -143,8 +143,9 @@ import { empresa, rotas, whatsappUrl } from "../site";
               name="telefone"
               type="tel"
               autocomplete="tel"
-              maxlength="30"
-              pattern=".*\S.*"
+              maxlength="20"
+              pattern="[\s\(\)+.\-]*(?:\d[\s\(\)+.\-]*){10,13}"
+              title="Telefone com DDD, só números, como (41) 99999-9999"
               required
             />
           </div>
@@ -155,7 +156,7 @@ import { empresa, rotas, whatsappUrl } from "../site";
               name="email"
               type="email"
               autocomplete="email"
-              maxlength="200"
+              maxlength="120"
               pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
               title="Use um e-mail completo, como nome@exemplo.com.br"
               required
@@ -180,7 +181,7 @@ import { empresa, rotas, whatsappUrl } from "../site";
             id="msg"
             name="mensagem"
             rows="5"
-            maxlength="5000"
+            maxlength="2000"
             required
           ></textarea>
         </div>

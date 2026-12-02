@@ -112,6 +112,34 @@ test("contact form posts the fields contato.php reads", () => {
   }
 });
 
+test("form limits and choices match what contato.php accepts", () => {
+  const html = ler("/fale-conosco/");
+  const php = readFileSync(join(dist, "contato.php"), "utf8");
+  const tipos = [
+    ...php.match(/const TIPOS = \[([^\]]*)\]/)[1].matchAll(/'([^']*)'/g),
+  ].map((m) => m[1]);
+  const select = html.match(/<select[^>]*name="tipo"[\s\S]*?<\/select>/)[0];
+  const opcoes = [...select.matchAll(/<option[^>]*>([^<]*)<\/option>/g)]
+    .map((m) => m[1])
+    .filter(Boolean)
+    .filter((t) => t !== "Selecione");
+  assert.deepEqual(opcoes, tipos);
+  for (const [nome, limite] of php
+    .matchAll(/campo\('(nome|telefone|email)', (\d+)\)/g)
+    .map((m) => [m[1], m[2]])) {
+    assert.match(
+      html,
+      new RegExp(`name="${nome}"[^>]*maxlength="${limite}"`),
+      nome,
+    );
+  }
+  const limiteMensagem = php.match(/, 0, (\d+)\)\)/)[1];
+  assert.match(
+    html,
+    new RegExp(`name="mensagem"[^>]*maxlength="${limiteMensagem}"`),
+  );
+});
+
 test("each anchor contato.php redirects to is a status message", () => {
   const html = ler("/fale-conosco/");
   for (const estado of ["enviado", "invalido", "erro"]) {

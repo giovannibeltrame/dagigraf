@@ -16,6 +16,8 @@ const DESTINO = 'ismael@dagigraf.com.br';
 const REMETENTE = 'ismael@dagigraf.com.br';
 const PAGINA = '/fale-conosco/';
 const MINIMO_MS = 3000;
+const TIPOS = ['Impressão', 'Materiais gráficos', 'Papelaria', 'Outro'];
+const TELEFONE = '/^[\s()+.\-]*(?:\d[\s()+.\-]*){10,13}$/';
 
 /**
  * Sends the 303 redirect back to the contact page's status message and stops.
@@ -53,14 +55,20 @@ if ($tempo !== '' && (!ctype_digit($tempo) || (int) $tempo < MINIMO_MS)) {
     voltar('enviado');
 }
 
-$nome = campo('nome', 120);
-$telefone = campo('telefone', 30);
-$email = campo('email', 200);
+$nome = campo('nome', 80);
+$telefone = campo('telefone', 20);
+$email = campo('email', 120);
 $tipo = campo('tipo', 40);
 $mensagem = $_POST['mensagem'] ?? '';
-$mensagem = is_string($mensagem) ? trim(mb_substr(str_replace(["\r\n", "\r"], "\n", $mensagem), 0, 5000)) : '';
+$mensagem = is_string($mensagem) ? trim(mb_substr(str_replace(["\r\n", "\r"], "\n", $mensagem), 0, 2000)) : '';
 
-if ($nome === '' || $telefone === '' || $mensagem === '' || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+if (
+    $nome === ''
+    || $mensagem === ''
+    || preg_match(TELEFONE, $telefone) !== 1
+    || filter_var($email, FILTER_VALIDATE_EMAIL) === false
+    || ($tipo !== '' && !in_array($tipo, TIPOS, true))
+) {
     voltar('invalido');
 }
 
