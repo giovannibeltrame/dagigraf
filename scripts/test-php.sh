@@ -7,13 +7,13 @@ nome=dagigraf-php-test-$$
 porta=${PHP_TEST_PORT:-18080}
 
 temp=$(mktemp -d)
+trap 'docker rm -f "$nome" >/dev/null 2>&1 || true; rm -rf "$temp"' EXIT
 printf '#!/bin/sh\ncat >> /tmp/mail.txt\n' > "$temp/sendmail"
 chmod 755 "$temp/sendmail"
 
 docker run -d --rm --name "$nome" -p "127.0.0.1:$porta:8000" \
   -v "$raiz/public:/srv:ro" -v "$temp:/fake:ro" -w /srv "$imagem" \
   php -d sendmail_path=/fake/sendmail -S 0.0.0.0:8000 >/dev/null
-trap 'docker rm -f "$nome" >/dev/null 2>&1 || true; rm -rf "$temp"' EXIT
 
 for _ in $(seq 1 30); do
   curl -s -o /dev/null "http://127.0.0.1:$porta/robots.txt" && break
@@ -57,6 +57,20 @@ correio=$(docker exec "$nome" cat /tmp/mail.txt 2>/dev/null || true)
 verifica "mail goes to ismael@" "1" "$(printf '%s' "$correio" | grep -c '^To: ismael@dagigraf.com.br' || true)"
 verifica "reply-to is the visitor" "1" "$(printf '%s' "$correio" | grep -c '^Reply-To: maria@example.com' || true)"
 verifica "body carries the message" "1" "$(printf '%s' "$correio" | grep -c '^Quero 500 blocos.' || true)"
+
+longo=$(printf 'ação %.0s' $(seq 1 400))
+verifica "long accented message is sent" \
+  "$enviado" \
+  "$(posta --data-urlencode "nome=$(printf 'João Ação %.0s' $(seq 1 12))" --data-urlencode 'telefone=1' \
+    --data-urlencode 'email=maria@example.com' --data-urlencode "$(printf 'mensagem=%s\r\nlinha 2' "$longo")")"
+
+correio=$(docker exec "$nome" cat /tmp/mail.txt 2>/dev/null || true)
+verifica "no mail line exceeds 998 octets" "0" "$(printf '%s\n' "$correio" | awk 'length > 998' | wc -l | tr -d ' ')"
+verifica "encoded subject words stay within 75 chars" "0" \
+  "$(printf '%s' "$correio" | grep -o '=?UTF-8?B?[^?]*?=' | awk 'length > 75' | wc -l | tr -d ' ')"
+verifica "every mail line ends in CRLF" "0" "$(docker exec "$nome" sh -c 'grep -cv "$(printf "\r")\$" /tmp/mail.txt' || true)"
+verifica "accented message survives encoding" "1" \
+  "$(docker exec "$nome" php -r 'echo quoted_printable_decode(file_get_contents("/tmp/mail.txt"));' | grep -c '^ação ação' || true)"
 
 verifica "invalid e-mail is refused" \
   "$erro" \

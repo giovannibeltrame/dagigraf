@@ -47,7 +47,8 @@ $nome = campo('nome', 120);
 $telefone = campo('telefone', 30);
 $email = campo('email', 200);
 $tipo = campo('tipo', 40);
-$mensagem = is_string($_POST['mensagem'] ?? null) ? trim(mb_substr($_POST['mensagem'], 0, 5000)) : '';
+$mensagem = $_POST['mensagem'] ?? '';
+$mensagem = is_string($mensagem) ? trim(mb_substr(str_replace(["\r\n", "\r"], "\n", $mensagem), 0, 5000)) : '';
 
 if ($nome === '' || $telefone === '' || $mensagem === '' || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
     voltar('erro');
@@ -64,14 +65,14 @@ $cabecalhos = [
     'From' => 'Site Dagigraf <' . REMETENTE . '>',
     'Reply-To' => $email,
     'Content-Type' => 'text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding' => '8bit',
+    'Content-Transfer-Encoding' => 'quoted-printable',
     'MIME-Version' => '1.0',
 ];
 
 $enviado = mail(
     DESTINO,
-    '=?UTF-8?B?' . base64_encode($assunto) . '?=',
-    $corpo,
+    mb_encode_mimeheader($assunto, 'UTF-8', 'B', "\r\n", strlen('Subject: ')),
+    quoted_printable_encode(str_replace("\n", "\r\n", $corpo)),
     $cabecalhos,
     '-f' . REMETENTE
 );

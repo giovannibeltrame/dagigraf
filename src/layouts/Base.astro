@@ -8,10 +8,13 @@ interface Props {
   title: string;
   description: string;
   atual?: Pagina;
+  semCanonica?: boolean;
 }
 
-const { title, description, atual } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const { title, description, atual, semCanonica = false } = Astro.props;
+const canonical = semCanonica
+  ? undefined
+  : new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -21,7 +24,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.png" type="image/png" />
     <meta name="theme-color" content="#C8006A" />
     <meta property="og:type" content="website" />
@@ -29,7 +32,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:site_name" content={empresa.nome} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {canonical && <meta property="og:url" content={canonical} />}
   </head>
   <body>
     <a class="pular" href="#conteudo">
