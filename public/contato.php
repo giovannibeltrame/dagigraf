@@ -1,0 +1,79 @@
+<?php
+/**
+ * Receives the "Fale conosco" form and emails it to Dagigraf through the host's mail().
+ *
+ * Redirects (303) to /fale-conosco/?status=enviado on success and ?status=erro on any failure.
+ * A filled honeypot field ("site") is treated as success without sending.
+ */
+
+declare(strict_types=1);
+
+const DESTINO = 'ismael@dagigraf.com.br';
+const REMETENTE = 'ismael@dagigraf.com.br';
+const PAGINA = '/fale-conosco/';
+
+/**
+ * Sends the 303 redirect back to the contact page with the given status and stops.
+ */
+function voltar(string $status): never
+{
+    header('Location: ' . PAGINA . '?status=' . $status . '#formulario', true, 303);
+    exit;
+}
+
+/**
+ * Returns a trimmed single-line value from POST, or '' when absent.
+ */
+function campo(string $nome, int $max): string
+{
+    $valor = $_POST[$nome] ?? '';
+    if (!is_string($valor)) {
+        return '';
+    }
+    $valor = trim(preg_replace('/[\r\n\t]+/', ' ', $valor) ?? '');
+    return mb_substr($valor, 0, $max);
+}
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    header('Allow: POST', true, 405);
+    exit;
+}
+
+if (campo('site', 200) !== '') {
+    voltar('enviado');
+}
+
+$nome = campo('nome', 120);
+$telefone = campo('telefone', 30);
+$email = campo('email', 200);
+$tipo = campo('tipo', 40);
+$mensagem = is_string($_POST['mensagem'] ?? null) ? trim(mb_substr($_POST['mensagem'], 0, 5000)) : '';
+
+if ($nome === '' || $telefone === '' || $mensagem === '' || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+    voltar('erro');
+}
+
+$assunto = 'Contato pelo site: ' . $nome;
+$corpo = "Nome: {$nome}\n"
+    . "Telefone: {$telefone}\n"
+    . "E-mail: {$email}\n"
+    . 'O que precisa: ' . ($tipo !== '' ? $tipo : '-') . "\n\n"
+    . $mensagem . "\n";
+
+$cabecalhos = [
+    'From' => 'Site Dagigraf <' . REMETENTE . '>',
+    'Reply-To' => $email,
+    'Content-Type' => 'text/plain; charset=UTF-8',
+    'Content-Transfer-Encoding' => '8bit',
+    'MIME-Version' => '1.0',
+];
+
+$enviado = mail(
+    DESTINO,
+    '=?UTF-8?B?' . base64_encode($assunto) . '?=',
+    $corpo,
+    $cabecalhos,
+    '-f' . REMETENTE
+);
+
+voltar($enviado ? 'enviado' : 'erro');

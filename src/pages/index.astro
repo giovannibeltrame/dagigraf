@@ -1,0 +1,480 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Chamada from "../components/Chamada.astro";
+import IconeWhatsApp from "../components/IconeWhatsApp.astro";
+import Ilustracao from "../components/Ilustracao.astro";
+import logo from "../assets/logo.png";
+import familia from "../assets/familia.webp";
+import { grupos } from "../data/produtos";
+import { corDoGrupo } from "../data/cores";
+import { rotas, whatsappUrl } from "../site";
+
+const destaques = [
+  {
+    titulo: "Tudo em um só lugar",
+    texto: "Impressos, materiais gráficos e papelaria com um único fornecedor.",
+    icone: ["M12 3l9 5-9 5-9-5z", "M3 13l9 5 9-5"],
+  },
+  {
+    titulo: "Orçamento sem compromisso",
+    texto: "Peça pelo WhatsApp ou pelo formulário do site.",
+    icone: [
+      "M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z",
+      "M9 12l2 2 4-4",
+    ],
+  },
+  {
+    titulo: "Do seu jeito",
+    texto: "Cada material feito sob medida para a sua necessidade.",
+    icone: ["M4 20h4L19 9l-4-4L4 16z", "M13 7l4 4"],
+  },
+  {
+    titulo: "Entrega em todo o Brasil",
+    texto: "Receba sem sair de onde você está (valores sob consulta).",
+    icone: ["M3 6h11v10H3z", "M14 10h4l3 3v3h-7"],
+    rodas: true,
+  },
+];
+---
+
+<Base
+  title="Dagigraf - Impressão, materiais gráficos e papelaria"
+  description="Gráfica desde 2003. Impressos, materiais gráficos e papelaria personalizados, com orçamento sem compromisso e envio para todo o Brasil."
+>
+  <section class="hero">
+    <div class="container hero-linha">
+      <div class="hero-texto">
+        <p class="selo">Gráfica em Curitiba desde 2003</p>
+        <h1 class="titulo hero-titulo">
+          Impressão e materiais gráficos com a cara da <span>sua empresa</span>
+        </h1>
+        <p class="lead hero-lead">
+          Desde 2003, a Dagigraf produz impressos, materiais gráficos e
+          papelaria sob medida. Você conta o que precisa, nós cuidamos do resto
+          e enviamos para todo o Brasil.
+        </p>
+        <div class="hero-acoes">
+          <a class="botao botao-primario" href={whatsappUrl}>
+            <IconeWhatsApp />
+            Pedir orçamento
+          </a>
+          <a class="link-secundario" href={rotas.produtos}>
+            Ver produtos e serviços
+          </a>
+        </div>
+      </div>
+      <div class="hero-arte" aria-hidden="true">
+        <div
+          class="folha"
+          style="left: 6.3%; top: 12.5%; background: var(--logo-ciano); transform: rotate(-9deg)"
+        ></div>
+        <div
+          class="folha"
+          style="left: 11.6%; top: 17.5%; background: var(--logo-magenta); transform: rotate(-3deg)"
+        ></div>
+        <div
+          class="folha"
+          style="left: 15.8%; top: 23.1%; background: var(--logo-amarelo); transform: rotate(3deg)"
+        ></div>
+        <div class="folha cartao" style="left: 13.7%; top: 28.75%">
+          <Image src={logo} alt="" height={72} class="cartao-logo" />
+          <div class="cartao-linhas">
+            <div style="height: 8px; width: 60%; background: var(--texto)"></div>
+            <div style="height: 6px; width: 80%; background: var(--borda)"></div>
+            <div style="height: 6px; width: 50%; background: var(--borda)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="por-que">
+    <div class="container secao">
+      <h2 id="por-que" class="titulo h2">
+        Por que a Dagigraf
+      </h2>
+      <div class="destaques">
+        {destaques.map((d) => (
+          <div class="destaque">
+            <div class="destaque-icone">
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                {d.icone.map((p) => (
+                  <path d={p} />
+                ))}
+                {d.rodas && (
+                  <>
+                    <circle cx="7" cy="18" r="2" />
+                    <circle cx="17" cy="18" r="2" />
+                  </>
+                )}
+              </svg>
+            </div>
+            <h3>{d.titulo}</h3>
+            <p class="texto-2">{d.texto}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="o-que" style="background: var(--tinta-ciano)">
+    <div class="container secao">
+      <div class="secao-cabeca">
+        <h2 id="o-que" class="titulo h2">
+          O que fazemos
+        </h2>
+        <a class="link-forte" href={rotas.produtos}>
+          Ver todos os produtos e serviços
+        </a>
+      </div>
+      <div class="cartoes">
+        {grupos.map((g) => (
+          <a
+            class="cartao-grupo"
+            href={`${rotas.produtos}#${g.id}`}
+            style={`border-top-color: ${corDoGrupo[g.id].borda}`}
+          >
+            <Ilustracao grupo={g.id} />
+            <h3>{g.nome}</h3>
+            <p class="texto-2">{g.resumo}</p>
+            <span class="ver-itens">Ver itens</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="historia" class="historia">
+    <div class="container historia-linha">
+      <figure class="historia-foto">
+        <div class="pilha">
+          <div
+            aria-hidden="true"
+            style="background: var(--logo-ciano); transform: rotate(-6deg)"
+          ></div>
+          <div
+            aria-hidden="true"
+            style="background: var(--logo-magenta); transform: rotate(-2.5deg)"
+          ></div>
+          <div
+            aria-hidden="true"
+            style="background: var(--logo-amarelo); transform: rotate(2.5deg)"
+          ></div>
+          <Image
+            src={familia}
+            alt="Giovanni, Silmara, Ismael e Daphne, lado a lado e sorrindo"
+            widths={[480, 960]}
+            sizes="(max-width: 600px) 100vw, 520px"
+            class="foto"
+          />
+          <p class="titulo selo-foto">Desde 2003</p>
+        </div>
+        <figcaption>Giovanni, Silmara, Ismael e Daphne</figcaption>
+      </figure>
+      <div class="historia-texto">
+        <h2 id="historia" class="titulo h2">
+          Uma gráfica de família desde 2003
+        </h2>
+        <p>
+          Ismael e Silmara fundaram a Dagigraf em 2003 para oferecer soluções
+          gráficas de qualidade. O nome vem das iniciais dos filhos, Daphne (
+          <strong>Da</strong>) e Giovanni (<strong>Gi</strong>). Mais de 20 anos
+          depois, seguimos atendendo cada cliente como se fosse o primeiro.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Chamada id="chamada" semEspacoAcima>
+    <Fragment slot="titulo">
+      Peça seu orçamento <span>sem compromisso</span>
+    </Fragment>
+    <a class="botao botao-destaque" href={whatsappUrl}>
+      Chamar no WhatsApp
+    </a>
+    <a class="botao botao-contorno" href={`${rotas.contato}#formulario`}>
+      Enviar mensagem
+    </a>
+  </Chamada>
+</Base>
+
+<style>
+  .hero {
+    background: var(--tinta-magenta);
+  }
+
+  .hero-linha {
+    padding-top: 72px;
+    padding-bottom: 72px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .hero-texto {
+    flex: 1 1 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .selo {
+    margin: 0;
+    align-self: flex-start;
+    background: var(--destaque);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  .hero-titulo {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    line-height: 1.08;
+  }
+
+  .hero-titulo span {
+    color: var(--primaria);
+  }
+
+  .hero-lead {
+    max-width: 600px;
+  }
+
+  .hero-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: center;
+  }
+
+  .link-secundario {
+    color: var(--texto);
+    font-weight: 600;
+    padding: 12px 0;
+    text-underline-offset: 4px;
+  }
+
+  .hero-arte {
+    flex: 0 1 380px;
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 380 / 320;
+    position: relative;
+  }
+
+  .folha {
+    position: absolute;
+    width: 78.9%;
+    height: 59.4%;
+    border-radius: 14px;
+  }
+
+  .cartao {
+    background: #ffffff;
+    box-shadow: 0 12px 32px rgba(8, 7, 10, 0.14);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .cartao-logo {
+    height: 36px;
+    width: auto;
+    align-self: flex-start;
+  }
+
+  .cartao-linhas {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cartao-linhas div {
+    border-radius: 4px;
+  }
+
+  .secao {
+    padding-top: 72px;
+    padding-bottom: 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .destaques {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 32px;
+  }
+
+  .destaque {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .destaque h3 {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+
+  .destaque p,
+  .cartao-grupo p {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .destaque-icone {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--tinta-ciano);
+    color: var(--icone);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .secao-cabeca {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .link-forte {
+    font-weight: 600;
+    padding: 12px 0;
+  }
+
+  .cartoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .cartao-grupo {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--texto);
+    border-top: 6px solid;
+  }
+
+  .cartao-grupo:hover {
+    color: var(--texto);
+    box-shadow: 0 8px 24px rgba(8, 7, 10, 0.1);
+  }
+
+  .cartao-grupo h3 {
+    margin: 0;
+    font-size: 1.375rem;
+  }
+
+  .ver-itens {
+    margin-top: auto;
+    font-weight: 600;
+    color: var(--link);
+  }
+
+  .cartao-grupo:hover .ver-itens {
+    text-decoration: underline;
+  }
+
+  .historia {
+    overflow: hidden;
+  }
+
+  .historia-linha {
+    padding-top: 80px;
+    padding-bottom: 80px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px 72px;
+  }
+
+  .historia-foto {
+    flex: 1 1 420px;
+    max-width: 520px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .historia-foto figcaption {
+    font-size: 0.9375rem;
+    color: var(--texto-2);
+    padding-left: 14px;
+  }
+
+  .pilha {
+    position: relative;
+    padding: 14px 18px 18px 14px;
+  }
+
+  .pilha > div {
+    position: absolute;
+    inset: 14px 18px 18px 14px;
+    border-radius: 16px;
+  }
+
+  .foto {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(8, 7, 10, 0.18);
+  }
+
+  .selo-foto {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    margin: 0;
+    background: var(--destaque);
+    font-size: 1.25rem;
+    padding: 10px 20px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(8, 7, 10, 0.2);
+  }
+
+  .historia-texto {
+    flex: 1 1 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .historia-texto p {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--texto-2);
+  }
+
+  .historia-texto strong {
+    color: var(--primaria);
+  }
+</style>

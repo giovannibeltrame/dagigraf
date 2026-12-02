@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import { rotas } from "../site";
+---
+
+<Base
+  title="Página não encontrada - Dagigraf"
+  description="A página que você procurou não existe."
+>
+  <section class="topo-pagina">
+    <div class="container">
+      <h1 class="titulo h1">Página não encontrada</h1>
+      <p class="lead">
+        O endereço pode ter mudado. Volte para a{" "}
+        <a href={rotas.home}>página inicial</a> ou veja nossos{" "}
+        <a href={rotas.produtos}>produtos e serviços</a>.
+      </p>
+    </div>
+  </section>
+</Base>

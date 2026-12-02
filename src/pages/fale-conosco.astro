@@ -1,0 +1,398 @@
+---
+import Base from "../layouts/Base.astro";
+import IconeWhatsApp from "../components/IconeWhatsApp.astro";
+import { grupos } from "../data/produtos";
+import { empresa, rotas, whatsappUrl } from "../site";
+---
+
+<Base
+  title="Fale conosco - Dagigraf"
+  description="Peça um orçamento pelo WhatsApp (41) 99634-2644, por telefone ou pelo formulário. Rua Humberto Ciccarino, 1032, Boqueirão, Curitiba/PR."
+  atual="contato"
+>
+  <section class="topo-pagina">
+    <div class="container">
+      <h1 class="titulo h1">Fale conosco</h1>
+      <p class="lead">
+        Peça um orçamento, tire uma dúvida ou conte sua ideia. Respondemos em
+        até 2 horas úteis.
+      </p>
+    </div>
+  </section>
+
+  <div class="container contato">
+    <section aria-labelledby="canais" class="canais">
+      <h2 id="canais" class="titulo">
+        Canais de atendimento
+      </h2>
+      <div class="whats">
+        <p class="whats-rotulo">Mais rápido</p>
+        <p class="whats-numero">
+          WhatsApp <span>{empresa.whatsapp.exibicao}</span>
+        </p>
+        <a class="botao botao-destaque" href={whatsappUrl}>
+          <IconeWhatsApp />
+          Chamar no WhatsApp
+        </a>
+      </div>
+      <dl class="dados">
+        <div>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path>
+          </svg>
+          <div>
+            <dt>Telefone</dt>
+            <dd>
+              <a href={`tel:${empresa.telefoneFixo.tel}`}>
+                {empresa.telefoneFixo.exibicao}
+              </a>{" "}
+              ·{" "}
+              <a href={`tel:${empresa.whatsapp.tel}`}>
+                {empresa.whatsapp.exibicao}
+              </a>
+            </dd>
+          </div>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="M3 7l9 6 9-6"></path>
+          </svg>
+          <div>
+            <dt>E-mail</dt>
+            <dd>
+              <a href={`mailto:${empresa.email}`}>{empresa.email}</a>
+            </dd>
+          </div>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5l3 2"></path>
+          </svg>
+          <div>
+            <dt>Atendimento</dt>
+            <dd>
+              Segunda a quinta: 8 a 12h; 13h30 a 18h
+              <br />
+              Sexta: 8 a 12h; 13h30 a 17h
+              <br />
+              Sábados, domingos e feriados: não abre
+            </dd>
+          </div>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"></path>
+            <circle cx="12" cy="9" r="2.5"></circle>
+          </svg>
+          <div>
+            <dt>Endereço</dt>
+            <dd>
+              {empresa.endereco.linha1}
+              <br />
+              {empresa.endereco.linha2}
+            </dd>
+          </div>
+        </div>
+      </dl>
+    </section>
+
+    <section id="formulario" aria-labelledby="form-titulo" class="formulario">
+      <form action="/contato.php" method="post">
+        <h2 id="form-titulo" class="titulo">
+          Prefere escrever? Envie sua mensagem
+        </h2>
+        <p id="status-enviado" class="status status-ok" role="status" hidden>
+          Mensagem enviada! Vamos responder pelo e-mail ou telefone que você
+          informou.
+        </p>
+        <p id="status-erro" class="status status-erro" role="alert" hidden>
+          Não foi possível enviar agora. Tente de novo ou{" "}
+          <a href={whatsappUrl}>chame a gente no WhatsApp</a>.
+        </p>
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input
+            id="nome"
+            name="nome"
+            type="text"
+            autocomplete="name"
+            maxlength="120"
+            required
+          />
+        </div>
+        <div class="campos-linha">
+          <div class="campo">
+            <label for="tel">Telefone com DDD</label>
+            <input
+              id="tel"
+              name="telefone"
+              type="tel"
+              autocomplete="tel"
+              maxlength="30"
+              required
+            />
+          </div>
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="200"
+              required
+            />
+          </div>
+        </div>
+        <div class="campo">
+          <label for="tipo">
+            O que você precisa? <span class="opcional">(opcional)</span>
+          </label>
+          <select id="tipo" name="tipo">
+            <option value="">Selecione</option>
+            {grupos.map((g) => (
+              <option>{g.nome}</option>
+            ))}
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="msg">Mensagem</label>
+          <textarea
+            id="msg"
+            name="mensagem"
+            rows="5"
+            maxlength="5000"
+            required
+          ></textarea>
+        </div>
+        <div class="armadilha" aria-hidden="true">
+          <label for="site">Não preencha este campo</label>
+          <input
+            id="site"
+            name="site"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+        <button type="submit" class="botao botao-primario">
+          Enviar mensagem
+        </button>
+        <p class="aviso">
+          Usamos seus dados apenas para responder ao seu contato. Veja a{" "}
+          <a href={rotas.privacidade}>Política de Privacidade</a>.
+        </p>
+      </form>
+    </section>
+  </div>
+</Base>
+
+<script is:inline>
+  (function () {
+    var status = new URLSearchParams(location.search).get("status");
+    var el = document.getElementById(
+      status === "enviado"
+        ? "status-enviado"
+        : status === "erro"
+          ? "status-erro"
+          : "",
+    );
+    if (el) {
+      el.hidden = false;
+      el.setAttribute("tabindex", "-1");
+      el.focus();
+    }
+  })();
+</script>
+
+<style>
+  .contato {
+    padding-top: 64px;
+    padding-bottom: 80px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .canais {
+    flex: 1 1 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .canais h2,
+  .formulario h2 {
+    font-size: 1.75rem;
+  }
+
+  .whats {
+    background: var(--texto);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .whats p {
+    margin: 0;
+  }
+
+  .whats .botao {
+    align-self: flex-start;
+  }
+
+  .whats-rotulo {
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--destaque);
+  }
+
+  .whats-numero {
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+
+  .whats-numero span {
+    white-space: nowrap;
+  }
+
+  .dados {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .dados > div {
+    display: flex;
+    gap: 16px;
+  }
+
+  .dados svg {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin-top: 2px;
+    fill: none;
+    stroke: var(--icone);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .dados dt {
+    font-weight: 600;
+  }
+
+  .dados dd {
+    margin: 4px 0 0;
+    color: var(--texto-2);
+    line-height: 1.6;
+  }
+
+  .formulario {
+    flex: 1 1 460px;
+    background: var(--tinta-ciano);
+    border-radius: 20px;
+    padding: 36px;
+    scroll-margin-top: 24px;
+  }
+
+  .formulario form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .campos-linha .campo {
+    flex: 1 1 200px;
+  }
+
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .campo label {
+    font-weight: 600;
+  }
+
+  .opcional {
+    font-weight: 400;
+    color: var(--texto-2);
+  }
+
+  .campos-linha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .campo input,
+  .campo select,
+  .campo textarea {
+    font: inherit;
+    padding: 13px 14px;
+    border: 1px solid var(--borda-campo);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--texto);
+  }
+
+  .campo textarea {
+    resize: vertical;
+  }
+
+  .formulario .botao {
+    align-self: flex-start;
+  }
+
+  .aviso {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--texto-2);
+  }
+
+  .armadilha {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .status {
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .status-ok {
+    background: #ffffff;
+    box-shadow: inset 0 0 0 2px var(--icone);
+  }
+
+  .status-erro {
+    background: #ffffff;
+    box-shadow: inset 0 0 0 2px var(--primaria);
+  }
+
+  @media (max-width: 640px) {
+    .formulario {
+      padding: 24px;
+    }
+  }
+</style>

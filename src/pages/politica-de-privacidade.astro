@@ -1,0 +1,140 @@
+---
+import Base from "../layouts/Base.astro";
+import { empresa, politicaAtualizadaEm } from "../site";
+
+const secoes = [
+  {
+    titulo: "Quem somos",
+    html: `${empresa.razaoSocial}, CNPJ ${empresa.cnpj}, ${empresa.endereco.linha1} - ${empresa.endereco.linha2}. Contato para assuntos de privacidade: <a href="mailto:${empresa.email}">${empresa.email}</a>.`,
+  },
+  {
+    titulo: "Quais dados recebemos",
+    html: "Nome, telefone, e-mail e o conteúdo da mensagem, apenas quando você preenche o formulário ou fala conosco pelo WhatsApp, telefone ou e-mail.",
+  },
+  {
+    titulo: "Para que usamos",
+    html: "Para responder ao seu contato, preparar orçamentos e executar pedidos. Não vendemos nem compartilhamos seus dados para fins comerciais.",
+  },
+  {
+    titulo: "Base legal",
+    html: "Procedimentos preliminares e execução de contrato a pedido do titular (LGPD, art. 7º, V).",
+  },
+  {
+    titulo: "Com quem compartilhamos",
+    html: "Apenas com os serviços que operam o site e o e-mail (Hostinger, que hospeda o site, o formulário e o e-mail), para entregar sua mensagem. As cópias de segurança da Hostinger ficam nos Estados Unidos, por isso seus dados podem ser armazenados fora do Brasil. Conversas pelo WhatsApp seguem também a política do WhatsApp.",
+  },
+  {
+    titulo: "Por quanto tempo guardamos",
+    html: "Pelo tempo necessário para atender ao seu pedido e cumprir obrigações legais e fiscais. Depois disso, as mensagens são apagadas.",
+  },
+  {
+    titulo: "Cookies",
+    html: "Este site não usa cookies de rastreamento nem de publicidade.",
+  },
+  {
+    titulo: "Seus direitos",
+    html: "Você pode pedir confirmação de que tratamos seus dados, acesso, correção, exclusão ou informações sobre compartilhamento, pelo e-mail acima. Também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).",
+  },
+  {
+    titulo: "Segurança",
+    html: "Usamos conexão segura (HTTPS) e limitamos o acesso às mensagens a quem atende os clientes.",
+  },
+  {
+    titulo: "Alterações",
+    html: "Podemos atualizar esta política. A data abaixo indica a versão em vigor.",
+  },
+];
+---
+
+<Base
+  title="Política de Privacidade - Dagigraf"
+  description="Como a Dagigraf trata os dados pessoais recebidos pelo site dagigraf.com.br, conforme a LGPD (Lei 13.709/2018)."
+  atual="privacidade"
+>
+  <section class="topo-pagina">
+    <div class="container">
+      <h1 class="titulo h1">Política de Privacidade</h1>
+      <p class="lead" style="max-width: 720px">
+        Esta política explica quais dados pessoais a Dagigraf recebe pelo site
+        dagigraf.com.br, para que os usa e como você pode exercer seus direitos,
+        conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).
+      </p>
+    </div>
+  </section>
+
+  <article class="politica">
+    {secoes.map((s, i) => (
+      <section>
+        <span class="num" aria-hidden="true">
+          {i + 1}
+        </span>
+        <div>
+          <h2>
+            {i + 1}. {s.titulo}
+          </h2>
+          <p set:html={s.html} />
+        </div>
+      </section>
+    ))}
+    <p class="atualizacao">Última atualização: {politicaAtualizadaEm}</p>
+  </article>
+</Base>
+
+<style>
+  .politica {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .politica section {
+    display: flex;
+    gap: 20px;
+    padding: 28px 0;
+    border-top: 1px solid var(--borda);
+  }
+
+  .politica section > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .num {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: var(--tinta-magenta);
+    color: var(--primaria);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .politica h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .politica p {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--texto-corpo);
+  }
+
+  .politica .atualizacao {
+    padding-top: 28px;
+    border-top: 1px solid var(--borda);
+    font-size: 0.9375rem;
+    color: var(--texto-2);
+  }
+
+  @media (max-width: 640px) {
+    .num {
+      display: none;
+    }
+  }
+</style>

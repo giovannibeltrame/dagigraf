@@ -1,0 +1,123 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+import { rotas, whatsappUrl } from "../site";
+
+interface Props {
+  atual?: "produtos" | "contato" | "privacidade";
+}
+
+const { atual } = Astro.props;
+---
+
+<header class="cabecalho">
+  <div class="container cabecalho-linha">
+    <a href={rotas.home} aria-label="Dagigraf, página inicial">
+      <Image
+        class="cabecalho-logo"
+        src={logo}
+        alt="Dagigraf"
+        height={88}
+        loading="eager"
+      />
+    </a>
+    <nav class="cabecalho-nav" aria-label="Principal">
+      <a
+        href={rotas.produtos}
+        aria-current={atual === "produtos" ? "page" : undefined}
+      >
+        Produtos e serviços
+      </a>
+      <a
+        href={rotas.contato}
+        aria-current={atual === "contato" ? "page" : undefined}
+      >
+        Fale conosco
+      </a>
+    </nav>
+    <a class="cabecalho-cta" href={whatsappUrl}>
+      Pedir orçamento
+    </a>
+  </div>
+</header>
+
+<style>
+  .cabecalho {
+    background: #ffffff;
+    border-bottom: 1px solid var(--borda);
+  }
+
+  .cabecalho-linha {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 20px;
+    row-gap: 2px;
+  }
+
+  .cabecalho-logo {
+    height: 44px;
+    width: auto;
+    display: block;
+  }
+
+  .cabecalho-nav {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 28px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .cabecalho-nav a {
+    color: var(--texto);
+    text-decoration: none;
+    padding: 12px 0;
+  }
+
+  .cabecalho-nav a:hover {
+    color: var(--primaria);
+  }
+
+  .cabecalho-nav a[aria-current="page"] {
+    box-shadow: inset 0 -3px 0 var(--primaria);
+  }
+
+  .cabecalho-cta {
+    background: var(--primaria);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 12px 20px;
+    font-size: 15px;
+  }
+
+  .cabecalho-cta:hover {
+    background: #a80059;
+    color: #ffffff;
+  }
+
+  @media (max-width: 640px) {
+    .cabecalho-logo {
+      height: 36px;
+    }
+
+    .cabecalho-cta {
+      order: 2;
+      margin-left: auto;
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+
+    .cabecalho-nav {
+      order: 3;
+      flex-basis: 100%;
+      margin-left: 0;
+    }
+  }
+</style>

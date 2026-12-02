@@ -1,0 +1,23 @@
+---
+interface Props {
+  id: string;
+  semEspacoAcima?: boolean;
+}
+
+const { id, semEspacoAcima = false } = Astro.props;
+---
+
+<section
+  class="chamada"
+  style={semEspacoAcima ? "padding-top: 0" : undefined}
+  aria-labelledby={id}
+>
+  <div class="chamada-caixa">
+    <h2 id={id} class="titulo h2">
+      <slot name="titulo" />
+    </h2>
+    <div class="chamada-botoes">
+      <slot />
+    </div>
+  </div>
+</section>

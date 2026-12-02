@@ -1,0 +1,403 @@
+---
+import type { Grupo } from "../data/produtos";
+
+interface Props {
+  grupo: Grupo["id"];
+}
+
+const { grupo } = Astro.props;
+---
+
+<svg class="ilustracao" viewBox="0 0 240 160" aria-hidden="true">
+  {grupo === "impressao" && (
+    <>
+      <rect
+        x="36"
+        y="18"
+        width="168"
+        height="124"
+        rx="14"
+        fill="#0DCCFF"
+        transform="rotate(-6 120 80)"
+      />
+      <polygon
+        points="54,46 104,36 154,46 204,36 204,136 154,146 104,136 54,146"
+        fill="#08070A"
+        opacity="0.12"
+      />
+      <polygon
+        points="50,40 100,30 100,130 50,140"
+        fill="#FFFFFF"
+        stroke="#08070A"
+        stroke-width="2"
+        stroke-linejoin="round"
+      />
+      <polygon
+        points="100,30 150,40 150,140 100,130"
+        fill="#EDEBF1"
+        stroke="#08070A"
+        stroke-width="2"
+        stroke-linejoin="round"
+      />
+      <polygon
+        points="150,40 200,30 200,130 150,140"
+        fill="#FFFFFF"
+        stroke="#08070A"
+        stroke-width="2"
+        stroke-linejoin="round"
+      />
+      <g stroke-linecap="round" fill="none">
+        <line
+          x1="58"
+          y1="58"
+          x2="92"
+          y2="51"
+          stroke="#08070A"
+          stroke-width="4"
+        />
+        <line
+          x1="58"
+          y1="72"
+          x2="92"
+          y2="65"
+          stroke="#C9C8CE"
+          stroke-width="3"
+        />
+        <line
+          x1="58"
+          y1="82"
+          x2="92"
+          y2="75"
+          stroke="#C9C8CE"
+          stroke-width="3"
+        />
+        <line
+          x1="58"
+          y1="92"
+          x2="84"
+          y2="87"
+          stroke="#C9C8CE"
+          stroke-width="3"
+        />
+        <line
+          x1="108"
+          y1="96"
+          x2="142"
+          y2="103"
+          stroke="#C9C8CE"
+          stroke-width="3"
+        />
+        <line
+          x1="108"
+          y1="106"
+          x2="134"
+          y2="111"
+          stroke="#C9C8CE"
+          stroke-width="3"
+        />
+        <line
+          x1="158"
+          y1="96"
+          x2="192"
+          y2="89"
+          stroke="#C9C8CE"
+          stroke-width="3"
+        />
+        <line
+          x1="158"
+          y1="106"
+          x2="184"
+          y2="101"
+          stroke="#C9C8CE"
+          stroke-width="3"
+        />
+      </g>
+      <polygon points="108,46 142,53 142,85 108,78" fill="#FF1582" />
+      <circle
+        cx="175"
+        cy="68"
+        r="13"
+        fill="#FFE700"
+        stroke="#08070A"
+        stroke-width="2"
+      />
+    </>
+  )}
+  {grupo === "materiais-graficos" && (
+    <>
+      <rect
+        x="36"
+        y="18"
+        width="168"
+        height="124"
+        rx="14"
+        fill="#FF1582"
+        transform="rotate(5 120 80)"
+      />
+      <g transform="rotate(-10 74 86)">
+        <rect
+          x="38"
+          y="44"
+          width="78"
+          height="96"
+          rx="6"
+          fill="#08070A"
+          opacity="0.12"
+        />
+        <rect
+          x="42"
+          y="28"
+          width="64"
+          height="70"
+          rx="3"
+          fill="#FFFFFF"
+          stroke="#08070A"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <line
+          x1="50"
+          y1="38"
+          x2="82"
+          y2="38"
+          stroke="#08070A"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+        <line
+          x1="50"
+          y1="47"
+          x2="94"
+          y2="47"
+          stroke="#C9C8CE"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+        <rect
+          x="34"
+          y="40"
+          width="78"
+          height="96"
+          rx="6"
+          fill="#0DCCFF"
+          stroke="#08070A"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M34 98 L112 86 V130 a6 6 0 0 1 -6 6 H40 a6 6 0 0 1 -6 -6 Z"
+          fill="#0077A8"
+          stroke="#08070A"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <rect
+          x="46"
+          y="104"
+          width="30"
+          height="17"
+          rx="2"
+          fill="#FFFFFF"
+          stroke="#08070A"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <line
+          x1="51"
+          y1="110"
+          x2="66"
+          y2="110"
+          stroke="#08070A"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </g>
+      <g transform="translate(80 6) scale(0.72)">
+        <rect
+          x="60"
+          y="32"
+          width="128"
+          height="108"
+          rx="8"
+          fill="#08070A"
+          opacity="0.12"
+        />
+        <rect
+          x="56"
+          y="26"
+          width="128"
+          height="108"
+          rx="8"
+          fill="#FFFFFF"
+          stroke="#08070A"
+          stroke-width="2.8"
+          stroke-linejoin="round"
+        />
+        <circle cx="84" cy="56" r="15" fill="#0DCCFF" />
+        <polygon
+          points="120.0,40.0 124.4,50.9 136.2,51.7 127.1,59.3 130.0,70.8 120.0,64.5 110.0,70.8 112.9,59.3 103.8,51.7 115.6,50.9"
+          fill="#FF1582"
+        />
+        <rect x="141" y="41" width="30" height="30" rx="5" fill="#FFE700" />
+        <circle
+          cx="84"
+          cy="104"
+          r="15"
+          fill="none"
+          stroke="#C9C8CE"
+          stroke-width="2.5"
+          stroke-dasharray="5 4"
+        />
+        <circle cx="120" cy="104" r="15" fill="#08070A" />
+        <circle cx="120" cy="104" r="6" fill="#FFE700" />
+        <rect x="141" y="89" width="30" height="30" rx="5" fill="#FFE700" />
+        <polygon points="171,102 171,119 154,119" fill="#FFFFFF" />
+        <polygon
+          points="171,102 154,119 154,102"
+          fill="#E2E1E6"
+          stroke="#08070A"
+          stroke-width="2.8"
+          stroke-linejoin="round"
+        />
+      </g>
+      <path
+        d="M196 132 C 206 140, 218 136, 228 148"
+        fill="none"
+        stroke="#08070A"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+      <g transform="translate(-14 96) rotate(-10 196 38)">
+        <path
+          d="M170 28 h38 l12 12 l-12 12 h-38 z"
+          fill="#08070A"
+          opacity="0.12"
+          transform="translate(3 4)"
+        />
+        <path
+          d="M168 26 h40 l12 12 l-12 12 h-40 z"
+          fill="#FFFFFF"
+          stroke="#08070A"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <rect x="169" y="27" width="8" height="22" fill="#FFE700" />
+        <circle
+          cx="210"
+          cy="38"
+          r="3.5"
+          fill="#FF1582"
+          stroke="#08070A"
+          stroke-width="2"
+        />
+        <rect x="182" y="32" width="18" height="5" rx="2.5" fill="#08070A" />
+        <rect x="182" y="41" width="12" height="4" rx="2" fill="#C9C8CE" />
+      </g>
+    </>
+  )}
+  {grupo === "papelaria" && (
+    <>
+      <rect
+        x="36"
+        y="18"
+        width="168"
+        height="124"
+        rx="14"
+        fill="#FFE700"
+        transform="rotate(-4 120 80)"
+      />
+      <rect
+        x="66"
+        y="40"
+        width="116"
+        height="104"
+        rx="8"
+        fill="#08070A"
+        opacity="0.12"
+      />
+      <rect
+        x="62"
+        y="34"
+        width="116"
+        height="104"
+        rx="8"
+        fill="#FFFFFF"
+        stroke="#08070A"
+        stroke-width="2"
+        stroke-linejoin="round"
+      />
+      {[62, 74, 86, 98, 110, 122].map((y) => (
+        <line
+          x1="78"
+          y1={y}
+          x2="166"
+          y2={y}
+          stroke="#C9C8CE"
+          stroke-width="2"
+        />
+      ))}
+      <line
+        x1="88"
+        y1="48"
+        x2="88"
+        y2="132"
+        stroke="#FF1582"
+        stroke-width="2"
+      />
+      {[74, 88, 102, 116, 130, 144, 158].map((x) => (
+        <>
+          <rect
+            x={x}
+            y="24"
+            width="6"
+            height="20"
+            rx="3"
+            fill="none"
+            stroke="#08070A"
+            stroke-width="2.5"
+          />
+          <circle cx={x + 3} cy="40" r="2.5" fill="#08070A" />
+        </>
+      ))}
+      <g transform="rotate(-35 190 120)">
+        <rect
+          x="146"
+          y="114"
+          width="58"
+          height="12"
+          fill="#0DCCFF"
+          stroke="#08070A"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <rect
+          x="140"
+          y="114"
+          width="8"
+          height="12"
+          fill="#FF1582"
+          stroke="#08070A"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <polygon
+          points="204,114 220,120 204,126"
+          fill="#FFFFFF"
+          stroke="#08070A"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <polygon points="215,118 220,120 215,122" fill="#08070A" />
+      </g>
+    </>
+  )}
+</svg>
+
+<style>
+  .ilustracao {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+  }
+</style>

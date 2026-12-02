@@ -1,0 +1,111 @@
+---
+import FaixaCmy from "./FaixaCmy.astro";
+import { empresa, rotas } from "../site";
+
+interface Props {
+  atual?: "produtos" | "contato" | "privacidade";
+}
+
+const { atual } = Astro.props;
+const links = [
+  { chave: "produtos", href: rotas.produtos, texto: "Produtos e serviços" },
+  { chave: "contato", href: rotas.contato, texto: "Fale conosco" },
+  {
+    chave: "privacidade",
+    href: rotas.privacidade,
+    texto: "Política de Privacidade",
+  },
+];
+---
+
+<FaixaCmy />
+<footer class="rodape">
+  <div class="container rodape-grade">
+    <div class="rodape-coluna">
+      <p class="titulo rodape-marca">Dagigraf</p>
+      <p>Impressão, materiais gráficos e papelaria desde 2003.</p>
+    </div>
+    <div class="rodape-coluna">
+      <p class="rodape-rotulo">Contato</p>
+      <a href={`tel:${empresa.telefoneFixo.tel}`}>
+        {empresa.telefoneFixo.exibicao}
+      </a>
+      <a href={`tel:${empresa.whatsapp.tel}`}>{empresa.whatsapp.exibicao}</a>
+      <a href={`mailto:${empresa.email}`}>{empresa.email}</a>
+      <p>
+        {empresa.endereco.linha1} - {empresa.endereco.linha2}
+      </p>
+    </div>
+    <nav class="rodape-coluna" aria-label="Rodapé">
+      <p class="rodape-rotulo">Páginas</p>
+      {links.map((l) => (
+        <a href={l.href} aria-current={atual === l.chave ? "page" : undefined}>
+          {l.texto}
+        </a>
+      ))}
+    </nav>
+  </div>
+  <div class="rodape-base">
+    <p class="container">
+      {empresa.razaoSocial} · CNPJ {empresa.cnpj}
+    </p>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    background: var(--texto);
+    color: var(--rodape-texto);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+
+  .rodape-grade {
+    padding-top: 48px;
+    padding-bottom: 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 32px;
+  }
+
+  .rodape-coluna {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .rodape p {
+    margin: 0;
+  }
+
+  .rodape-marca {
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin-bottom: 4px !important;
+  }
+
+  .rodape-rotulo {
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 4px !important;
+  }
+
+  .rodape a {
+    color: var(--rodape-texto);
+  }
+
+  .rodape a:hover,
+  .rodape a[aria-current="page"] {
+    color: #ffffff;
+  }
+
+  .rodape-base {
+    border-top: 1px solid var(--rodape-linha);
+  }
+
+  .rodape-base p {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    font-size: 0.875rem;
+  }
+</style>
