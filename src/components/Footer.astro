@@ -1,28 +1,19 @@
 ---
 import FaixaCmy from "./FaixaCmy.astro";
-import { empresa, rotas } from "../site";
+import { empresa, paginas, type Pagina } from "../site";
 
 interface Props {
-  atual?: "produtos" | "contato" | "privacidade";
+  atual?: Pagina;
 }
 
 const { atual } = Astro.props;
-const links = [
-  { chave: "produtos", href: rotas.produtos, texto: "Produtos e serviços" },
-  { chave: "contato", href: rotas.contato, texto: "Fale conosco" },
-  {
-    chave: "privacidade",
-    href: rotas.privacidade,
-    texto: "Política de Privacidade",
-  },
-];
 ---
 
 <FaixaCmy />
 <footer class="rodape">
   <div class="container rodape-grade">
     <div class="rodape-coluna">
-      <p class="titulo rodape-marca">Dagigraf</p>
+      <p class="titulo rodape-marca">{empresa.nome}</p>
       <p>Impressão, materiais gráficos e papelaria desde 2003.</p>
     </div>
     <div class="rodape-coluna">
@@ -38,7 +29,7 @@ const links = [
     </div>
     <nav class="rodape-coluna" aria-label="Rodapé">
       <p class="rodape-rotulo">Páginas</p>
-      {links.map((l) => (
+      {paginas.map((l) => (
         <a href={l.href} aria-current={atual === l.chave ? "page" : undefined}>
           {l.texto}
         </a>
@@ -78,16 +69,19 @@ const links = [
     margin: 0;
   }
 
+  .rodape .rodape-marca,
+  .rodape .rodape-rotulo {
+    margin-bottom: 4px;
+  }
+
   .rodape-marca {
     font-size: 1.5rem;
     color: #ffffff;
-    margin-bottom: 4px !important;
   }
 
   .rodape-rotulo {
     font-weight: 600;
     color: #ffffff;
-    margin-bottom: 4px !important;
   }
 
   .rodape a {

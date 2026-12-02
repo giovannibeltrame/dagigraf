@@ -103,6 +103,18 @@ svg {
   color: var(--texto-2);
 }
 
+.secao {
+  padding-top: 72px;
+  padding-bottom: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.fundo-ciano {
+  background: var(--tinta-ciano);
+}
+
 .texto-2 {
   color: var(--texto-2);
 }

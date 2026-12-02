@@ -7,7 +7,7 @@ import { empresa, rotas, whatsappUrl } from "../site";
 
 <Base
   title="Fale conosco - Dagigraf"
-  description="Peça um orçamento pelo WhatsApp (41) 99634-2644, por telefone ou pelo formulário. Rua Humberto Ciccarino, 1032, Boqueirão, Curitiba/PR."
+  description={`Peça um orçamento pelo WhatsApp ${empresa.whatsapp.exibicao}, por telefone ou pelo formulário. ${empresa.endereco.linha1} - ${empresa.endereco.linha2}.`}
   atual="contato"
 >
   <section class="topo-pagina">
@@ -193,13 +193,7 @@ import { empresa, rotas, whatsappUrl } from "../site";
 <script is:inline>
   (function () {
     var status = new URLSearchParams(location.search).get("status");
-    var el = document.getElementById(
-      status === "enviado"
-        ? "status-enviado"
-        : status === "erro"
-          ? "status-erro"
-          : "",
-    );
+    var el = document.getElementById("status-" + status);
     if (el) {
       el.hidden = false;
       el.setAttribute("tabindex", "-1");
@@ -374,6 +368,7 @@ import { empresa, rotas, whatsappUrl } from "../site";
 
   .status {
     margin: 0;
+    background: #ffffff;
     padding: 14px 16px;
     border-radius: 10px;
     font-weight: 600;
@@ -381,12 +376,10 @@ import { empresa, rotas, whatsappUrl } from "../site";
   }
 
   .status-ok {
-    background: #ffffff;
     box-shadow: inset 0 0 0 2px var(--icone);
   }
 
   .status-erro {
-    background: #ffffff;
     box-shadow: inset 0 0 0 2px var(--primaria);
   }
 

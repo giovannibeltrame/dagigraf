@@ -12,7 +12,7 @@ export const empresa = {
 };
 
 export const whatsappUrl =
-  "https://wa.me/5541996342644?text=" +
+  `https://wa.me/${empresa.whatsapp.tel.slice(1)}?text=` +
   encodeURIComponent("Olá! Vim pelo site e quero um orçamento.");
 
 export const rotas = {
@@ -21,5 +21,17 @@ export const rotas = {
   contato: "/fale-conosco/",
   privacidade: "/politica-de-privacidade/",
 };
+
+export const paginas = [
+  { chave: "produtos", href: rotas.produtos, texto: "Produtos e serviços" },
+  { chave: "contato", href: rotas.contato, texto: "Fale conosco" },
+  {
+    chave: "privacidade",
+    href: rotas.privacidade,
+    texto: "Política de Privacidade",
+  },
+] as const;
+
+export type Pagina = (typeof paginas)[number]["chave"];
 
 export const politicaAtualizadaEm = "02/12/2026";

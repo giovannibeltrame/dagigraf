@@ -38,10 +38,17 @@ posta() {
   curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$@" "http://127.0.0.1:$porta/contato.php"
 }
 
-verifica "GET is rejected" "405 " "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "http://127.0.0.1:$porta/contato.php")"
+enviado="303 http://127.0.0.1:$porta/fale-conosco/?status=enviado#formulario"
+erro="303 http://127.0.0.1:$porta/fale-conosco/?status=erro#formulario"
+
+envios() {
+  docker exec "$nome" sh -c 'grep -c "^To:" /tmp/mail.txt'
+}
+
+verifica "GET is rejected" "405 " "$(posta)"
 
 verifica "valid message is sent" \
-  "303 http://127.0.0.1:$porta/fale-conosco/?status=enviado#formulario" \
+  "$enviado" \
   "$(posta --data-urlencode 'nome=Maria Teste' --data-urlencode 'telefone=(41) 90000-0000' \
     --data-urlencode 'email=maria@example.com' --data-urlencode 'tipo=Papelaria' \
     --data-urlencode 'mensagem=Quero 500 blocos.')"
@@ -52,26 +59,26 @@ verifica "reply-to is the visitor" "1" "$(printf '%s' "$correio" | grep -c '^Rep
 verifica "body carries the message" "1" "$(printf '%s' "$correio" | grep -c '^Quero 500 blocos.' || true)"
 
 verifica "invalid e-mail is refused" \
-  "303 http://127.0.0.1:$porta/fale-conosco/?status=erro#formulario" \
+  "$erro" \
   "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=1' \
     --data-urlencode 'email=nao-e-email' --data-urlencode 'mensagem=Oi')"
 
 verifica "missing message is refused" \
-  "303 http://127.0.0.1:$porta/fale-conosco/?status=erro#formulario" \
+  "$erro" \
   "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=1' \
     --data-urlencode 'email=maria@example.com')"
 
 verifica "header injection in e-mail is refused" \
-  "303 http://127.0.0.1:$porta/fale-conosco/?status=erro#formulario" \
+  "$erro" \
   "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=1' \
     --data-urlencode "$(printf 'email=a@example.com\nBcc: x@example.com')" --data-urlencode 'mensagem=Oi')"
 
-antes=$(docker exec "$nome" sh -c 'grep -c "^To:" /tmp/mail.txt')
+antes=$(envios)
 verifica "honeypot pretends success" \
-  "303 http://127.0.0.1:$porta/fale-conosco/?status=enviado#formulario" \
+  "$enviado" \
   "$(posta --data-urlencode 'nome=Bot' --data-urlencode 'telefone=1' \
     --data-urlencode 'email=bot@example.com' --data-urlencode 'mensagem=spam' --data-urlencode 'site=http://spam')"
-verifica "honeypot sends nothing" "$antes" "$(docker exec "$nome" sh -c 'grep -c "^To:" /tmp/mail.txt')"
+verifica "honeypot sends nothing" "$antes" "$(envios)"
 
 verifica "no Bcc header ever reached mail()" "0" "$(docker exec "$nome" sh -c 'grep -ci "^Bcc:" /tmp/mail.txt' || true)"
 

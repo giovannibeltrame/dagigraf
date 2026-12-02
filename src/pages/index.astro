@@ -78,7 +78,7 @@ const destaques = [
           style="left: 15.8%; top: 23.1%; background: var(--logo-amarelo); transform: rotate(3deg)"
         ></div>
         <div class="folha cartao" style="left: 13.7%; top: 28.75%">
-          <Image src={logo} alt="" height={72} class="cartao-logo" />
+          <Image src={logo} alt="" height={88} class="cartao-logo" />
           <div class="cartao-linhas">
             <div style="height: 8px; width: 60%; background: var(--texto)"></div>
             <div style="height: 6px; width: 80%; background: var(--borda)"></div>
@@ -128,7 +128,7 @@ const destaques = [
     </div>
   </section>
 
-  <section aria-labelledby="o-que" style="background: var(--tinta-ciano)">
+  <section aria-labelledby="o-que" class="fundo-ciano">
     <div class="container secao">
       <div class="secao-cabeca">
         <h2 id="o-que" class="titulo h2">
@@ -196,7 +196,7 @@ const destaques = [
     </div>
   </section>
 
-  <Chamada id="chamada" semEspacoAcima>
+  <Chamada>
     <Fragment slot="titulo">
       Peça seu orçamento <span>sem compromisso</span>
     </Fragment>
@@ -307,14 +307,6 @@ const destaques = [
     border-radius: 4px;
   }
 
-  .secao {
-    padding-top: 72px;
-    padding-bottom: 72px;
-    display: flex;
-    flex-direction: column;
-    gap: 36px;
-  }
-
   .destaques {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -406,7 +398,7 @@ const destaques = [
 
   .historia-linha {
     padding-top: 80px;
-    padding-bottom: 80px;
+    padding-bottom: 0;
     display: flex;
     flex-wrap: wrap;
     align-items: center;

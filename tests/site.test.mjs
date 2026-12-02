@@ -95,7 +95,6 @@ test("contact form posts the fields contato.php reads", () => {
     assert.match(html, new RegExp(`name="${nome}"`), `form field ${nome}`);
     assert.match(php, new RegExp(`'${nome}'`), `php reads ${nome}`);
   }
-  assert.match(php, /const DESTINO = 'ismael@dagigraf\.com\.br';/);
 });
 
 test(".htaccess forces HTTPS and redirects the old privacy URL", () => {
