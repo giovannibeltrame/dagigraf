@@ -1,0 +1,47 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { empresa, type Pagina } from "../site";
+
+interface Props {
+  title: string;
+  description: string;
+  atual?: Pagina;
+  semCanonica?: boolean;
+}
+
+const { title, description, atual, semCanonica = false } = Astro.props;
+const canonical = semCanonica
+  ? undefined
+  : new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <meta name="theme-color" content="#C8006A" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={empresa.nome} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">
+      Pular para o conteúdo
+    </a>
+    <Header atual={atual} />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer atual={atual} />
+  </body>
+</html>

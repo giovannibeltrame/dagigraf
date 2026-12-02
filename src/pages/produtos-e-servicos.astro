@@ -1,0 +1,185 @@
+---
+import Base from "../layouts/Base.astro";
+import Chamada from "../components/Chamada.astro";
+import Ilustracao from "../components/Ilustracao.astro";
+import { grupos } from "../data/produtos";
+import { corDoGrupo } from "../data/cores";
+import { whatsappUrl } from "../site";
+
+const passos = [
+  { titulo: "Conte o que precisa", texto: "Pelo WhatsApp ou pelo formulário." },
+  { titulo: "Receba o orçamento", texto: "Com prazo e valor." },
+  { titulo: "Aprovou, produzimos", texto: "E enviamos para todo o Brasil." },
+];
+---
+
+<Base
+  title="Produtos e serviços - Dagigraf"
+  description="Impressão, materiais gráficos e papelaria sob medida: cartões de visita, folhetos, banners, adesivos, etiquetas, blocos, agendas e mais. Orçamento sem compromisso."
+  atual="produtos"
+>
+  <section class="topo-pagina">
+    <div class="container">
+      <h1 class="titulo h1">Produtos e serviços</h1>
+      <p class="lead">
+        Do cartão de visita ao material da sua próxima campanha. Se não
+        encontrar o que procura aqui, fale com a gente: fazemos sob medida.
+      </p>
+    </div>
+  </section>
+
+  <section aria-label="Grupos de produtos">
+    <div class="container grupos">
+      {grupos.map((g) => (
+        <article id={g.id} class="grupo" aria-labelledby={`${g.id}-titulo`}>
+          <div
+            class="grupo-info"
+            style={`border-top-color: ${corDoGrupo[g.id].borda}`}
+          >
+            <Ilustracao grupo={g.id} />
+            <h2 id={`${g.id}-titulo`} class="titulo">
+              {g.nome}
+            </h2>
+            <p class="texto-2">{g.frase}</p>
+          </div>
+          <ul
+            class="grupo-itens"
+            style={`background: ${corDoGrupo[g.id].tinta}`}
+          >
+            {g.itens.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="como" class="fundo-ciano">
+    <div class="container secao">
+      <h2 id="como" class="titulo h2">
+        Como funciona
+      </h2>
+      <ol class="passos">
+        {passos.map((p, i) => (
+          <li>
+            <span class="titulo passo-num" aria-hidden="true">
+              {i + 1}
+            </span>
+            <h3>{p.titulo}</h3>
+            <p class="texto-2">{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Chamada>
+    <Fragment slot="titulo">
+      Não achou o que procura? <span>Fale com a gente</span>
+    </Fragment>
+    <a
+      class="botao botao-destaque"
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener"
+    >
+      Chamar no WhatsApp
+    </a>
+  </Chamada>
+</Base>
+
+<style>
+  .grupos {
+    padding-top: 64px;
+    padding-bottom: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .grupo {
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    scroll-margin-top: 24px;
+  }
+
+  .grupo-info {
+    flex: 1 1 320px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 6px solid;
+  }
+
+  .grupo-info h2 {
+    font-size: 1.75rem;
+  }
+
+  .grupo-info p {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .grupo-itens {
+    flex: 2 1 480px;
+    margin: 0;
+    padding: 32px;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 10px;
+  }
+
+  .grupo-itens li {
+    background: #ffffff;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-weight: 500;
+  }
+
+  .passos {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 20px;
+  }
+
+  .passos li {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .passos h3 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .passos p {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .passo-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--primaria);
+    color: #ffffff;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
