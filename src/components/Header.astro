@@ -162,8 +162,10 @@ const links = paginas
       display: none;
     }
 
-    .cabecalho-menu summary:hover {
-      background: var(--borda);
+    @media (hover: hover) {
+      .cabecalho-menu summary:hover {
+        background: var(--borda);
+      }
     }
 
     .cabecalho-menu:not([open]) .menu-fechar,
