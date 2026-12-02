@@ -99,7 +99,7 @@ import { empresa, rotas, whatsappUrl } from "../site";
     </section>
 
     <section id="formulario" aria-labelledby="form-titulo" class="formulario">
-      <form action="/contato.php" method="post">
+      <form id="form-contato" action="/contato.php" method="post">
         <h2 id="form-titulo" class="titulo">
           Prefere escrever? Envie sua mensagem
         </h2>
@@ -176,6 +176,7 @@ import { empresa, rotas, whatsappUrl } from "../site";
             required
           ></textarea>
         </div>
+        <input id="tempo" name="tempo" type="hidden" />
         <div class="armadilha" aria-hidden="true">
           <label for="armadilha">Não preencha este campo</label>
           <input
@@ -200,6 +201,12 @@ import { empresa, rotas, whatsappUrl } from "../site";
   <script is:inline>
     (function () {
       var msg = document.getElementById("msg");
+      var tempo = document.getElementById("tempo");
+      document
+        .getElementById("form-contato")
+        .addEventListener("submit", function () {
+          tempo.value = String(Math.round(performance.now()));
+        });
       msg.addEventListener("input", function () {
         msg.setCustomValidity(msg.value.trim() ? "" : "Escreva sua mensagem.");
       });
@@ -341,6 +348,7 @@ import { empresa, rotas, whatsappUrl } from "../site";
   .campo input,
   .campo select,
   .campo textarea {
+    width: 100%;
     font: inherit;
     padding: 13px 14px;
     border: 1px solid var(--borda-campo);

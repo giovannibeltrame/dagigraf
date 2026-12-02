@@ -99,6 +99,19 @@ verifica "honeypot pretends success" \
     --data-urlencode 'email=bot@example.com' --data-urlencode 'mensagem=spam' --data-urlencode 'armadilha=http://spam')"
 verifica "honeypot sends nothing" "$antes" "$(envios)"
 
+antes=$(envios)
+verifica "a submit faster than 3 s pretends success" \
+  "$enviado" \
+  "$(posta --data-urlencode 'nome=Bot' --data-urlencode 'telefone=1' \
+    --data-urlencode 'email=bot@example.com' --data-urlencode 'mensagem=spam' --data-urlencode 'tempo=800')"
+verifica "a fast submit sends nothing" "$antes" "$(envios)"
+
+verifica "a submit after 3 s is sent" \
+  "$enviado" \
+  "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=1' \
+    --data-urlencode 'email=maria@example.com' --data-urlencode 'mensagem=Oi' --data-urlencode 'tempo=45000')"
+verifica "the slow submit reached mail()" "$((antes + 1))" "$(envios)"
+
 verifica "no Bcc header ever reached mail()" "0" "$(docker exec "$nome" sh -c 'grep -ci "^Bcc:" /tmp/mail.txt' || true)"
 
 [ "$falhas" -eq 0 ] || { echo "$falhas failure(s)"; exit 1; }

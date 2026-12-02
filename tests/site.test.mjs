@@ -83,7 +83,7 @@ test("WhatsApp links open with the ready message", () => {
 
 test("contact form posts the fields contato.php reads", () => {
   const html = ler("/fale-conosco/");
-  assert.match(html, /<form action="\/contato\.php" method="post"/);
+  assert.match(html, /<form [^>]*action="\/contato\.php" method="post"/);
   const php = readFileSync(join(dist, "contato.php"), "utf8");
   for (const nome of [
     "nome",
@@ -92,6 +92,7 @@ test("contact form posts the fields contato.php reads", () => {
     "tipo",
     "mensagem",
     "armadilha",
+    "tempo",
   ]) {
     assert.match(html, new RegExp(`name="${nome}"`), `form field ${nome}`);
     assert.match(php, new RegExp(`'${nome}'`), `php reads ${nome}`);

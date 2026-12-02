@@ -5,7 +5,9 @@
  * Redirects (303) to /fale-conosco/#enviado on success, #invalido when a field fails
  * validation and #erro when mail() fails; the page shows the matching message with CSS
  * :target, so it works without JavaScript. A filled honeypot field ("armadilha") is
- * treated as success without sending.
+ * treated as success without sending, and so is a "tempo" (milliseconds the page was open,
+ * set by the page's script) under MINIMO_MS. Without JavaScript "tempo" is empty and the
+ * time check is skipped.
  */
 
 declare(strict_types=1);
@@ -13,6 +15,7 @@ declare(strict_types=1);
 const DESTINO = 'ismael@dagigraf.com.br';
 const REMETENTE = 'ismael@dagigraf.com.br';
 const PAGINA = '/fale-conosco/';
+const MINIMO_MS = 3000;
 
 /**
  * Sends the 303 redirect back to the contact page's status message and stops.
@@ -42,6 +45,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 }
 
 if (campo('armadilha', 200) !== '') {
+    voltar('enviado');
+}
+
+$tempo = campo('tempo', 20);
+if ($tempo !== '' && (!ctype_digit($tempo) || (int) $tempo < MINIMO_MS)) {
     voltar('enviado');
 }
 
