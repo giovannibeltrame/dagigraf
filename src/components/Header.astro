@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../assets/logo.png";
+import IconeWhatsApp from "./IconeWhatsApp.astro";
 import { empresa, paginas, rotas, whatsappUrl, type Pagina } from "../site";
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
 }
 
 const { atual } = Astro.props;
+const links = paginas.filter((p) => p.chave !== "privacidade");
 ---
 
 <header class="cabecalho">
@@ -22,9 +24,43 @@ const { atual } = Astro.props;
       />
     </a>
     <nav class="cabecalho-nav" aria-label="Principal">
-      {paginas
-        .filter((p) => p.chave !== "privacidade")
-        .map((p) => (
+      {links.map((p) => (
+        <a href={p.href} aria-current={atual === p.chave ? "page" : undefined}>
+          {p.texto}
+        </a>
+      ))}
+    </nav>
+    <details class="cabecalho-menu">
+      <summary aria-label="Menu">
+        <svg
+          class="menu-abrir"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <svg
+          class="menu-fechar"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </summary>
+      <nav class="cabecalho-painel" aria-label="Principal">
+        {links.map((p) => (
           <a
             href={p.href}
             aria-current={atual === p.chave ? "page" : undefined}
@@ -32,15 +68,17 @@ const { atual } = Astro.props;
             {p.texto}
           </a>
         ))}
-    </nav>
-    <a
-      class="botao botao-primario cabecalho-cta"
-      href={whatsappUrl}
-      target="_blank"
-      rel="noopener"
-    >
-      Pedir orçamento
-    </a>
+        <a
+          class="botao botao-primario cabecalho-cta"
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener"
+        >
+          <IconeWhatsApp />
+          Pedir orçamento
+        </a>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -48,16 +86,15 @@ const { atual } = Astro.props;
   .cabecalho {
     background: #ffffff;
     border-bottom: 1px solid var(--borda);
+    position: relative;
   }
 
   .cabecalho-linha {
     padding-top: 14px;
     padding-bottom: 14px;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     column-gap: 20px;
-    row-gap: 2px;
   }
 
   .cabecalho-logo {
@@ -90,28 +127,89 @@ const { atual } = Astro.props;
     box-shadow: inset 0 -3px 0 var(--primaria);
   }
 
-  .botao.cabecalho-cta {
-    padding: 12px 20px;
-    font-size: 15px;
-    font-weight: 600;
+  .cabecalho-menu {
+    display: none;
   }
 
   @media (max-width: 640px) {
-    .cabecalho-logo {
-      height: 36px;
+    .cabecalho-linha {
+      padding-top: 0;
+      padding-bottom: 0;
+      height: 60px;
+      padding-right: 12px;
     }
 
-    .botao.cabecalho-cta {
-      order: 2;
-      margin-left: auto;
-      padding: 10px 16px;
-      font-size: 14px;
+    .cabecalho-logo {
+      height: 30px;
     }
 
     .cabecalho-nav {
-      order: 3;
-      flex-basis: 100%;
-      margin-left: 0;
+      display: none;
+    }
+
+    .cabecalho-menu {
+      display: block;
+      margin-left: auto;
+    }
+
+    .cabecalho-menu summary {
+      list-style: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--texto);
+    }
+
+    .cabecalho-menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .cabecalho-menu summary:hover {
+      background: var(--borda);
+    }
+
+    .menu-fechar,
+    .cabecalho-menu[open] .menu-abrir {
+      display: none;
+    }
+
+    .cabecalho-menu[open] .menu-fechar {
+      display: block;
+    }
+
+    .cabecalho-painel {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      z-index: 5;
+      background: #ffffff;
+      border-bottom: 1px solid var(--borda);
+      box-shadow: 0 12px 24px rgba(8, 7, 10, 0.08);
+      padding: 8px 24px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cabecalho-painel a:not(.botao) {
+      color: var(--texto);
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .cabecalho-painel a[aria-current="page"] {
+      color: var(--primaria);
+    }
+
+    .botao.cabecalho-cta {
+      margin-top: 16px;
+      justify-content: center;
     }
   }
 </style>
