@@ -55,7 +55,12 @@ const destaques = [
           e enviamos para todo o Brasil.
         </p>
         <div class="hero-acoes">
-          <a class="botao botao-primario" href={whatsappUrl}>
+          <a
+            class="botao botao-primario"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener"
+          >
             <IconeWhatsApp />
             Pedir orçamento
           </a>
@@ -200,7 +205,12 @@ const destaques = [
     <Fragment slot="titulo">
       Peça seu orçamento <span>sem compromisso</span>
     </Fragment>
-    <a class="botao botao-destaque" href={whatsappUrl}>
+    <a
+      class="botao botao-destaque"
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener"
+    >
       Chamar no WhatsApp
     </a>
     <a class="botao botao-contorno" href={`${rotas.contato}#formulario`}>
