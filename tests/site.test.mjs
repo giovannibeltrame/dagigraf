@@ -147,8 +147,16 @@ test("each anchor contato.php redirects to is a status message", () => {
   }
 });
 
-test(".htaccess forces HTTPS and redirects the old privacy URL", () => {
+test(".htaccess forces HTTPS, drops www and redirects the old privacy URL", () => {
   const htaccess = readFileSync(join(dist, ".htaccess"), "utf8");
+  assert.match(
+    htaccess,
+    /RewriteCond %\{HTTP_HOST\} \^www\\\.\(\.\+\)\$ \[NC\]/,
+  );
+  assert.match(
+    htaccess,
+    /RewriteRule \^ https:\/\/%1%\{REQUEST_URI\} \[L,R=301\]/,
+  );
   assert.match(htaccess, /RewriteCond %\{HTTPS\} off/);
   assert.match(
     htaccess,
