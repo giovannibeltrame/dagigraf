@@ -38,8 +38,8 @@ posta() {
   curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$@" "http://127.0.0.1:$porta/contato.php"
 }
 
-enviado="303 http://127.0.0.1:$porta/fale-conosco/?status=enviado#formulario"
-erro="303 http://127.0.0.1:$porta/fale-conosco/?status=erro#formulario"
+enviado="303 http://127.0.0.1:$porta/fale-conosco/#enviado"
+invalido="303 http://127.0.0.1:$porta/fale-conosco/#invalido"
 
 envios() {
   docker exec "$nome" sh -c 'grep -c "^To:" /tmp/mail.txt'
@@ -73,17 +73,22 @@ verifica "accented message survives encoding" "1" \
   "$(docker exec "$nome" php -r 'echo quoted_printable_decode(file_get_contents("/tmp/mail.txt"));' | grep -c '^ação ação' || true)"
 
 verifica "invalid e-mail is refused" \
-  "$erro" \
+  "$invalido" \
   "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=1' \
     --data-urlencode 'email=nao-e-email' --data-urlencode 'mensagem=Oi')"
 
 verifica "missing message is refused" \
-  "$erro" \
+  "$invalido" \
   "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=1' \
     --data-urlencode 'email=maria@example.com')"
 
+verifica "whitespace-only message is refused" \
+  "$invalido" \
+  "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=1' \
+    --data-urlencode 'email=maria@example.com' --data-urlencode 'mensagem=   ')"
+
 verifica "header injection in e-mail is refused" \
-  "$erro" \
+  "$invalido" \
   "$(posta --data-urlencode 'nome=Maria' --data-urlencode 'telefone=1' \
     --data-urlencode "$(printf 'email=a@example.com\nBcc: x@example.com')" --data-urlencode 'mensagem=Oi')"
 
@@ -91,7 +96,7 @@ antes=$(envios)
 verifica "honeypot pretends success" \
   "$enviado" \
   "$(posta --data-urlencode 'nome=Bot' --data-urlencode 'telefone=1' \
-    --data-urlencode 'email=bot@example.com' --data-urlencode 'mensagem=spam' --data-urlencode 'site=http://spam')"
+    --data-urlencode 'email=bot@example.com' --data-urlencode 'mensagem=spam' --data-urlencode 'armadilha=http://spam')"
 verifica "honeypot sends nothing" "$antes" "$(envios)"
 
 verifica "no Bcc header ever reached mail()" "0" "$(docker exec "$nome" sh -c 'grep -ci "^Bcc:" /tmp/mail.txt' || true)"

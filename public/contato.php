@@ -2,8 +2,10 @@
 /**
  * Receives the "Fale conosco" form and emails it to Dagigraf through the host's mail().
  *
- * Redirects (303) to /fale-conosco/?status=enviado on success and ?status=erro on any failure.
- * A filled honeypot field ("site") is treated as success without sending.
+ * Redirects (303) to /fale-conosco/#enviado on success, #invalido when a field fails
+ * validation and #erro when mail() fails; the page shows the matching message with CSS
+ * :target, so it works without JavaScript. A filled honeypot field ("armadilha") is
+ * treated as success without sending.
  */
 
 declare(strict_types=1);
@@ -13,11 +15,11 @@ const REMETENTE = 'ismael@dagigraf.com.br';
 const PAGINA = '/fale-conosco/';
 
 /**
- * Sends the 303 redirect back to the contact page with the given status and stops.
+ * Sends the 303 redirect back to the contact page's status message and stops.
  */
 function voltar(string $status): never
 {
-    header('Location: ' . PAGINA . '?status=' . $status . '#formulario', true, 303);
+    header('Location: ' . PAGINA . '#' . $status, true, 303);
     exit;
 }
 
@@ -39,7 +41,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     exit;
 }
 
-if (campo('site', 200) !== '') {
+if (campo('armadilha', 200) !== '') {
     voltar('enviado');
 }
 
@@ -51,7 +53,7 @@ $mensagem = $_POST['mensagem'] ?? '';
 $mensagem = is_string($mensagem) ? trim(mb_substr(str_replace(["\r\n", "\r"], "\n", $mensagem), 0, 5000)) : '';
 
 if ($nome === '' || $telefone === '' || $mensagem === '' || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-    voltar('erro');
+    voltar('invalido');
 }
 
 $assunto = 'Contato pelo site: ' . $nome;

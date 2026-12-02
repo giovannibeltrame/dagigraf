@@ -70,7 +70,8 @@ const secoes = [
         </span>
         <div>
           <h2>
-            {i + 1}. {s.titulo}
+            <span class="num-texto">{i + 1}. </span>
+            {s.titulo}
           </h2>
           <p set:html={s.html} />
         </div>
@@ -113,6 +114,15 @@ const secoes = [
     justify-content: center;
   }
 
+  .num-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .politica h2 {
     margin: 0;
     font-size: 1.25rem;
@@ -135,6 +145,14 @@ const secoes = [
   @media (max-width: 640px) {
     .num {
       display: none;
+    }
+
+    .num-texto {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
     }
   }
 </style>

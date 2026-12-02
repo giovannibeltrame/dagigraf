@@ -91,10 +91,17 @@ test("contact form posts the fields contato.php reads", () => {
     "email",
     "tipo",
     "mensagem",
-    "site",
+    "armadilha",
   ]) {
     assert.match(html, new RegExp(`name="${nome}"`), `form field ${nome}`);
     assert.match(php, new RegExp(`'${nome}'`), `php reads ${nome}`);
+  }
+});
+
+test("each anchor contato.php redirects to is a status message", () => {
+  const html = ler("/fale-conosco/");
+  for (const estado of ["enviado", "invalido", "erro"]) {
+    assert.match(html, new RegExp(`id="${estado}" class="status`), estado);
   }
 });
 

@@ -103,11 +103,15 @@ import { empresa, rotas, whatsappUrl } from "../site";
         <h2 id="form-titulo" class="titulo">
           Prefere escrever? Envie sua mensagem
         </h2>
-        <p id="status-enviado" class="status status-ok" role="status" hidden>
+        <p id="enviado" class="status status-ok" role="status" tabindex="-1">
           Mensagem enviada! Vamos responder pelo e-mail ou telefone que você
           informou.
         </p>
-        <p id="status-erro" class="status status-erro" role="alert" hidden>
+        <p id="invalido" class="status status-erro" role="alert" tabindex="-1">
+          Confira os campos: nome, telefone, um e-mail válido e a mensagem são
+          obrigatórios.
+        </p>
+        <p id="erro" class="status status-erro" role="alert" tabindex="-1">
           Não foi possível enviar agora. Tente de novo ou{" "}
           <a href={whatsappUrl}>chame a gente no WhatsApp</a>.
         </p>
@@ -119,6 +123,7 @@ import { empresa, rotas, whatsappUrl } from "../site";
             type="text"
             autocomplete="name"
             maxlength="120"
+            pattern=".*\S.*"
             required
           />
         </div>
@@ -131,6 +136,7 @@ import { empresa, rotas, whatsappUrl } from "../site";
               type="tel"
               autocomplete="tel"
               maxlength="30"
+              pattern=".*\S.*"
               required
             />
           </div>
@@ -142,6 +148,8 @@ import { empresa, rotas, whatsappUrl } from "../site";
               type="email"
               autocomplete="email"
               maxlength="200"
+              pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+              title="Use um e-mail completo, como nome@exemplo.com.br"
               required
             />
           </div>
@@ -169,10 +177,10 @@ import { empresa, rotas, whatsappUrl } from "../site";
           ></textarea>
         </div>
         <div class="armadilha" aria-hidden="true">
-          <label for="site">Não preencha este campo</label>
+          <label for="armadilha">Não preencha este campo</label>
           <input
-            id="site"
-            name="site"
+            id="armadilha"
+            name="armadilha"
             type="text"
             tabindex="-1"
             autocomplete="off"
@@ -191,13 +199,10 @@ import { empresa, rotas, whatsappUrl } from "../site";
 
   <script is:inline>
     (function () {
-      var status = new URLSearchParams(location.search).get("status");
-      var el = document.getElementById("status-" + status);
-      if (el) {
-        el.hidden = false;
-        el.setAttribute("tabindex", "-1");
-        el.focus();
-      }
+      var msg = document.getElementById("msg");
+      msg.addEventListener("input", function () {
+        msg.setCustomValidity(msg.value.trim() ? "" : "Escreva sua mensagem.");
+      });
     })();
   </script>
 </Base>
@@ -368,12 +373,18 @@ import { empresa, rotas, whatsappUrl } from "../site";
   }
 
   .status {
+    display: none;
+    scroll-margin-top: 140px;
     margin: 0;
     background: #ffffff;
     padding: 14px 16px;
     border-radius: 10px;
     font-weight: 600;
     line-height: 1.5;
+  }
+
+  .status:target {
+    display: block;
   }
 
   .status-ok {
