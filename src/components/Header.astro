@@ -9,7 +9,13 @@ interface Props {
 }
 
 const { atual } = Astro.props;
-const links = paginas.filter((p) => p.chave !== "privacidade");
+const links = paginas
+  .filter((p) => p.chave !== "privacidade")
+  .map((p) => ({
+    href: p.href,
+    texto: p.texto,
+    atual: atual === p.chave ? ("page" as const) : undefined,
+  }));
 ---
 
 <header class="cabecalho">
@@ -25,7 +31,7 @@ const links = paginas.filter((p) => p.chave !== "privacidade");
     </a>
     <nav class="cabecalho-nav" aria-label="Principal">
       {links.map((p) => (
-        <a href={p.href} aria-current={atual === p.chave ? "page" : undefined}>
+        <a href={p.href} aria-current={p.atual}>
           {p.texto}
         </a>
       ))}
@@ -33,7 +39,6 @@ const links = paginas.filter((p) => p.chave !== "privacidade");
     <details class="cabecalho-menu">
       <summary aria-label="Menu">
         <svg
-          class="menu-abrir"
           width="24"
           height="24"
           viewBox="0 0 24 24"
@@ -43,28 +48,13 @@ const links = paginas.filter((p) => p.chave !== "privacidade");
           stroke-linecap="round"
           aria-hidden="true"
         >
-          <path d="M4 7h16M4 12h16M4 17h16"></path>
-        </svg>
-        <svg
-          class="menu-fechar"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.2"
-          stroke-linecap="round"
-          aria-hidden="true"
-        >
-          <path d="M6 6l12 12M18 6L6 18"></path>
+          <path class="menu-abrir" d="M4 7h16M4 12h16M4 17h16"></path>
+          <path class="menu-fechar" d="M6 6l12 12M18 6L6 18"></path>
         </svg>
       </summary>
       <nav class="cabecalho-painel" aria-label="Principal">
         {links.map((p) => (
-          <a
-            href={p.href}
-            aria-current={atual === p.chave ? "page" : undefined}
-          >
+          <a href={p.href} aria-current={p.atual}>
             {p.texto}
           </a>
         ))}
@@ -113,9 +103,14 @@ const links = paginas.filter((p) => p.chave !== "privacidade");
     font-weight: 600;
   }
 
-  .cabecalho-nav a {
+  .cabecalho-nav a,
+  .cabecalho-painel a:not(.botao) {
     color: var(--texto);
     text-decoration: none;
+    font-weight: 600;
+  }
+
+  .cabecalho-nav a {
     padding: 12px 0;
   }
 
@@ -136,7 +131,6 @@ const links = paginas.filter((p) => p.chave !== "privacidade");
       padding-top: 0;
       padding-bottom: 0;
       height: 60px;
-      padding-right: 12px;
     }
 
     .cabecalho-logo {
@@ -150,6 +144,7 @@ const links = paginas.filter((p) => p.chave !== "privacidade");
     .cabecalho-menu {
       display: block;
       margin-left: auto;
+      margin-right: -10px;
     }
 
     .cabecalho-menu summary {
@@ -171,13 +166,9 @@ const links = paginas.filter((p) => p.chave !== "privacidade");
       background: var(--borda);
     }
 
-    .menu-fechar,
+    .cabecalho-menu:not([open]) .menu-fechar,
     .cabecalho-menu[open] .menu-abrir {
       display: none;
-    }
-
-    .cabecalho-menu[open] .menu-fechar {
-      display: block;
     }
 
     .cabecalho-painel {
@@ -195,10 +186,7 @@ const links = paginas.filter((p) => p.chave !== "privacidade");
     }
 
     .cabecalho-painel a:not(.botao) {
-      color: var(--texto);
-      text-decoration: none;
       font-size: 16px;
-      font-weight: 600;
       padding: 14px 0;
       border-bottom: 1px solid var(--borda);
     }
