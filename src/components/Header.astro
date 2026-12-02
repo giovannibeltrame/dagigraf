@@ -84,6 +84,13 @@ const links = paginas
     });
 
     document.addEventListener("click", (e) => {
+      const alvo = e.target as Element;
+      if (!menu.contains(alvo) || alvo.closest('a[target="_blank"]')) {
+        menu.open = false;
+      }
+    });
+
+    document.addEventListener("focusin", (e) => {
       if (!menu.contains(e.target as Node)) menu.open = false;
     });
 
